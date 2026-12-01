@@ -29,6 +29,8 @@ export const RSVP = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    if (isSubmitting) return;
+
     if (!isFormValid) {
       alert(
         t(
@@ -84,6 +86,7 @@ export const RSVP = () => {
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
     >,
   ) => {
+    if (isSubmitting) return;
     setFormData((prev) => ({
       ...prev,
       [e.target.name]: e.target.value,
@@ -163,115 +166,129 @@ export const RSVP = () => {
           className="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-rose-100"
         >
           <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Name */}
-            <div>
-              <label
-                htmlFor="name"
-                className="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5"
-              >
-                {t("rsvp.full-name")}{" "}
-                <span className="text-red-500 font-semibold">*</span>
-              </label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-rose-400 focus:border-transparent outline-none transition-all duration-300 text-sm text-gray-800 placeholder:text-gray-400"
-                placeholder={t("rsvp.full-name-placeholder")}
-              />
-            </div>
-
-            {/* Attendance & Guests */}
-            <div
-              className={`grid grid-cols-1 ${
-                formData.attendance === "yes" ? "sm:grid-cols-2" : ""
-              } gap-4`}
-            >
+            <fieldset disabled={isSubmitting} className="space-y-4 disabled:opacity-75">
+              {/* Name */}
               <div>
                 <label
-                  htmlFor="attendance"
+                  htmlFor="name"
                   className="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5"
                 >
-                  {t("rsvp.will-attend")}{" "}
+                  {t("rsvp.full-name")}{" "}
                   <span className="text-red-500 font-semibold">*</span>
                 </label>
-                <select
-                  id="attendance"
-                  name="attendance"
-                  value={formData.attendance}
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  value={formData.name}
                   onChange={handleChange}
-                  className={`w-full pl-3.5 pr-10 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-rose-400 focus:border-transparent outline-none transition-all duration-300 text-sm text-gray-600 ${selectArrowStyle}`}
-                >
-                  <option value="">{t("rsvp.please-select")}</option>
-                  <option value="yes">{t("rsvp.yes-there")}</option>
-                  <option value="no">{t("rsvp.no-cant")}</option>
-                </select>
+                  disabled={isSubmitting}
+                  className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-rose-400 focus:border-transparent outline-none transition-all duration-300 text-sm text-gray-800 placeholder:text-gray-400 disabled:bg-gray-50 disabled:text-gray-400 disabled:cursor-not-allowed"
+                  placeholder={t("rsvp.full-name-placeholder")}
+                />
               </div>
 
-              {formData.attendance === "yes" && (
+              {/* Attendance & Guests */}
+              <div
+                className={`grid grid-cols-1 ${
+                  formData.attendance === "yes" ? "sm:grid-cols-2" : ""
+                } gap-4`}
+              >
                 <div>
                   <label
-                    htmlFor="guests"
+                    htmlFor="attendance"
                     className="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5"
                   >
-                    {t("rsvp.number-guests")}
+                    {t("rsvp.will-attend")}{" "}
+                    <span className="text-red-500 font-semibold">*</span>
                   </label>
                   <select
-                    id="guests"
-                    name="guests"
-                    value={formData.guests}
+                    id="attendance"
+                    name="attendance"
+                    value={formData.attendance}
                     onChange={handleChange}
-                    className={`w-full pl-3.5 pr-10 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-rose-400 focus:border-transparent outline-none transition-all duration-300 text-sm text-gray-600 ${selectArrowStyle}`}
+                    disabled={isSubmitting}
+                    className={`w-full pl-3.5 pr-10 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-rose-400 focus:border-transparent outline-none transition-all duration-300 text-sm text-gray-600 disabled:bg-gray-50 disabled:text-gray-400 disabled:cursor-not-allowed ${selectArrowStyle}`}
                   >
-                    <option value="1">{t("rsvp.guest-1")}</option>
-                    <option value="2">
-                      {t("rsvp.guests-count", { count: 2 })}
-                    </option>
-                    <option value="3">
-                      {t("rsvp.guests-count", { count: 3 })}
-                    </option>
-                    <option value="4">
-                      {t("rsvp.guests-count", { count: 4 })}
-                    </option>
+                    <option value="">{t("rsvp.please-select")}</option>
+                    <option value="yes">{t("rsvp.yes-there")}</option>
+                    <option value="no">{t("rsvp.no-cant")}</option>
                   </select>
                 </div>
-              )}
-            </div>
 
-            {/* Message */}
-            <div>
-              <label
-                htmlFor="message"
-                className="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5"
-              >
-                {t("rsvp.message-couple")}
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                rows={3}
-                className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-rose-400 focus:border-transparent outline-none transition-all duration-300 resize-none text-sm text-gray-800 placeholder:text-gray-400"
-                placeholder={t("rsvp.message-placeholder")}
-              />
-            </div>
+                {formData.attendance === "yes" && (
+                  <div>
+                    <label
+                      htmlFor="guests"
+                      className="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5"
+                    >
+                      {t("rsvp.number-guests")}
+                    </label>
+                    <select
+                      id="guests"
+                      name="guests"
+                      value={formData.guests}
+                      onChange={handleChange}
+                      disabled={isSubmitting}
+                      className={`w-full pl-3.5 pr-10 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-rose-400 focus:border-transparent outline-none transition-all duration-300 text-sm text-gray-600 disabled:bg-gray-50 disabled:text-gray-400 disabled:cursor-not-allowed ${selectArrowStyle}`}
+                    >
+                      <option value="1">{t("rsvp.guest-1")}</option>
+                      <option value="2">
+                        {t("rsvp.guests-count", { count: 2 })}
+                      </option>
+                      <option value="3">
+                        {t("rsvp.guests-count", { count: 3 })}
+                      </option>
+                      <option value="4">
+                        {t("rsvp.guests-count", { count: 4 })}
+                      </option>
+                    </select>
+                  </div>
+                )}
+              </div>
+
+              {/* Message */}
+              <div>
+                <label
+                  htmlFor="message"
+                  className="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5"
+                >
+                  {t("rsvp.message-couple")}
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  disabled={isSubmitting}
+                  rows={3}
+                  className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-rose-400 focus:border-transparent outline-none transition-all duration-300 resize-none text-sm text-gray-800 placeholder:text-gray-400 disabled:bg-gray-50 disabled:text-gray-400 disabled:cursor-not-allowed"
+                  placeholder={t("rsvp.message-placeholder")}
+                />
+              </div>
+            </fieldset>
 
             {/* Submit Button */}
             <button
               type="submit"
               disabled={isSubmitting || !isFormValid}
-              className={`w-full bg-gradient-to-r from-rose-400 to-pink-500 text-white py-3.5 px-6 rounded-xl font-medium text-sm sm:text-base transition-all duration-300 shadow-lg ${
-                !isFormValid || isSubmitting
-                  ? "opacity-45 cursor-not-allowed shadow-none"
-                  : "hover:from-rose-500 hover:to-pink-600 hover:shadow-xl transform hover:-translate-y-0.5 cursor-pointer"
+              className={`w-full bg-gradient-to-r from-rose-400 to-pink-500 text-white py-3.5 px-6 rounded-xl font-medium text-sm sm:text-base transition-all duration-300 shadow-lg inline-flex items-center justify-center gap-2 ${
+                isSubmitting
+                  ? "opacity-85 cursor-wait"
+                  : !isFormValid
+                    ? "opacity-45 cursor-not-allowed shadow-none"
+                    : "hover:from-rose-500 hover:to-pink-600 hover:shadow-xl transform hover:-translate-y-0.5 cursor-pointer"
               }`}
             >
-              {isSubmitting
-                ? t("rsvp.submitting")
-                : t("rsvp.send-rsvp")}
+              {isSubmitting && (
+                <span
+                  aria-hidden="true"
+                  className="w-4 h-4 border-2 border-white/35 border-t-white rounded-full animate-spin"
+                />
+              )}
+              <span>
+                {isSubmitting ? t("rsvp.submitting") : t("rsvp.send-rsvp")}
+              </span>
             </button>
           </form>
         </motion.div>

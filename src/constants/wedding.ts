@@ -13,8 +13,8 @@ export const WEDDING_CONFIG_VN: WeddingConfigType = {
     photo: '/assets/images/bride.webp',
   },
   groom: {
-    name: 'Triết',
-    fullName: 'Cát Triết',
+    name: 'Zhe',
+    fullName: 'Ji Zhe',
     photo: '/assets/images/groom.webp',
   },
   venue: {
