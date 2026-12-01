@@ -24,6 +24,8 @@ export default function MusicPlayer({ className = "" }: MusicPlayerProps) {
 
     if (!audio) return;
 
+    audio.volume = 0.2;
+
     const updateTime = () => setCurrentTime(audio.currentTime);
     const updateDuration = () => setDuration(audio.duration);
     const handleEnded = () => setIsPlaying(false);
@@ -32,7 +34,9 @@ export default function MusicPlayer({ className = "" }: MusicPlayerProps) {
     audio.addEventListener("loadedmetadata", updateDuration);
     audio.addEventListener("ended", handleEnded);
 
-    // Auto-play attempt
+    let welcomeTimer: ReturnType<typeof setTimeout> | undefined;
+    let hideWelcomeTimer: ReturnType<typeof setTimeout> | undefined;
+
     const attemptAutoPlay = async () => {
       try {
         await audio.play();
@@ -43,23 +47,19 @@ export default function MusicPlayer({ className = "" }: MusicPlayerProps) {
         setIsPlaying(false);
         setAutoplayBlocked(true);
         setHasInteracted(false);
-        // Show autoplay modal when blocked
         setShowAutoplayModal(true);
       }
     };
 
-    // Try autoplay after a short delay
     const timer = setTimeout(() => {
       attemptAutoPlay();
 
-      // Show welcome message if autoplay fails after a delay
-      const welcomeTimer = setTimeout(() => {
+      welcomeTimer = setTimeout(() => {
         setShowWelcomeMessage(true);
-        // Hide welcome message after 5 seconds
-        setTimeout(() => setShowWelcomeMessage(false), 5000);
+        hideWelcomeTimer = setTimeout(() => {
+          setShowWelcomeMessage(false);
+        }, 5000);
       }, 2000);
-
-      return () => clearTimeout(welcomeTimer);
     }, 1500);
 
     return () => {
@@ -67,15 +67,16 @@ export default function MusicPlayer({ className = "" }: MusicPlayerProps) {
       audio.removeEventListener("loadedmetadata", updateDuration);
       audio.removeEventListener("ended", handleEnded);
       clearTimeout(timer);
+      if (welcomeTimer) clearTimeout(welcomeTimer);
+      if (hideWelcomeTimer) clearTimeout(hideWelcomeTimer);
     };
-  }, []); // Empty dependency array is correct here
+  }, []);
 
   const togglePlayPause = async () => {
     const audio = audioRef.current;
 
     if (!audio) return;
 
-    // Hide welcome message and modal when user interacts
     setShowWelcomeMessage(false);
     setShowAutoplayModal(false);
 
@@ -90,7 +91,6 @@ export default function MusicPlayer({ className = "" }: MusicPlayerProps) {
         setHasInteracted(true);
       }
     } catch {
-      // Audio play failed - could be network issue or browser policy
       setAutoplayBlocked(true);
       setIsPlaying(false);
     }
@@ -98,7 +98,6 @@ export default function MusicPlayer({ className = "" }: MusicPlayerProps) {
 
   const handleAllowAutoplay = () => {
     setShowAutoplayModal(false);
-    // Attempt to play after user acknowledges
     togglePlayPause();
   };
 
@@ -155,13 +154,13 @@ export default function MusicPlayer({ className = "" }: MusicPlayerProps) {
                 </h4>
                 <div className="text-blue-700 text-sm space-y-1">
                   <p>
-                    • <strong>Chrome/Edge:</strong> {t("music.chrome-edge")}
+                    - <strong>Chrome/Edge:</strong> {t("music.chrome-edge")}
                   </p>
                   <p>
-                    • <strong>Firefox:</strong> {t("music.firefox")}
+                    - <strong>Firefox:</strong> {t("music.firefox")}
                   </p>
                   <p>
-                    • <strong>Safari:</strong> {t("music.safari")}
+                    - <strong>Safari:</strong> {t("music.safari")}
                   </p>
                 </div>
               </div>
@@ -245,14 +244,9 @@ export default function MusicPlayer({ className = "" }: MusicPlayerProps) {
           ref={audioRef}
           loop
           preload="auto"
-          src="/assets/audio/until-i-found-u.mp3"
+          src="/assets/audio/le-duong.mp3"
           aria-label="Wedding background music"
         >
-          <track
-            kind="captions"
-            src="/assets/audio/until-i-found-u.mp3"
-            label="No captions available"
-          />
           Your browser does not support the audio element.
         </audio>
 

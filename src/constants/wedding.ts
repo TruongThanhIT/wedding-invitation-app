@@ -10,12 +10,12 @@ export const WEDDING_CONFIG_VN: WeddingConfigType = {
   bride: {
     name: 'Thanh',
     fullName: 'Trương Huỳnh Thụy Thái Thanh',
-    photo: '/assets/images/bride.png',
+    photo: '/assets/images/bride.webp',
   },
   groom: {
-    name: 'Zhe',
-    fullName: 'Zhe Ji',
-    photo: '/assets/images/groom.png',
+    name: 'Triết',
+    fullName: 'Cát Triết',
+    photo: '/assets/images/groom.webp',
   },
   venue: {
     ceremony: {
@@ -41,12 +41,12 @@ export const WEDDING_CONFIG_CN: WeddingConfigType = {
   bride: {
     name: 'Mia',
     fullName: 'Mia Truong',
-    photo: '/assets/images/bride.png',
+    photo: '/assets/images/bride.webp',
   },
   groom: {
     name: 'Joe',
     fullName: 'Zhe Ji',
-    photo: '/assets/images/groom.png',
+    photo: '/assets/images/groom.webp',
   },
   venue: {
     ceremony: {

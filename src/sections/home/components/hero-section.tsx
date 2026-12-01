@@ -19,42 +19,22 @@ export const HeroSection = ({
   const { t } = useTranslation("home");
 
   return (
-    <div className="h-screen relative overflow-hidden flex flex-col justify-between">
-      {/* ==========================================
-          1. GIAO DIỆN DÀNH RIÊNG CHO MOBILE (< 640px)
-         ========================================== */}
-      <div className="absolute inset-0 z-0 block sm:hidden">
+    <div className="h-screen relative overflow-hidden flex flex-col justify-between bg-stone-900">
+      {/* Background (1 ảnh duy nhất, responsive bằng Tailwind) */}
+      <div className="absolute inset-0 z-0">
         <Image
-          src="/assets/images/bg-sea.jpg"
-          alt="Wedding Background Mobile"
+          src="/assets/images/bg-sea.webp"
+          alt="Wedding Background"
           fill
           priority
           quality={90}
           sizes="100vw"
-          className="object-cover object-[65%_center]"
+          className="object-cover object-[65%_center] sm:object-center"
         />
-        <div className="absolute inset-0 bg-black/40 backdrop-blur-[1px]" />
+        <div className="absolute inset-0 bg-black/40 sm:bg-black/25 backdrop-blur-[1px]" />
       </div>
 
-      {/* ==========================================
-          2. GIAO DIỆN DÀNH RIÊNG CHO DESKTOP (>= 640px)
-         ========================================== */}
-      <div className="absolute inset-0 z-0 hidden sm:block">
-        <Image
-          src="/assets/images/bg-sea.jpg"
-          alt="Wedding Background Desktop"
-          fill
-          priority
-          quality={90}
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-black/25 backdrop-blur-[1px]" />
-      </div>
-
-      {/* ==========================================
-          NỘI DUNG CHUNG CHO CẢ 2 GIAO DIỆN
-         ========================================== */}
+      {/* Nội dung chung cho cả Mobile & Desktop */}
       <div className="relative z-10 flex flex-col h-full px-4 sm:px-6 pt-12 sm:pt-18 md:pt-20 pb-4 justify-between">
         <div className="flex-1 flex items-center justify-center -mt-6 sm:-mt-10">
           <div className="max-w-4xl mx-auto text-center w-full">
@@ -65,7 +45,10 @@ export const HeroSection = ({
               transition={{ duration: 0.9, delay: 0.2 }}
               className="mb-4 sm:mb-7"
             >
-              <div className="text-xs sm:text-base md:text-lg text-white/95 mb-1.5 sm:mb-3 font-medium tracking-wide drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)] suppressHydrationWarning">
+              <div
+                className="text-xs sm:text-base md:text-lg text-white/95 mb-1.5 sm:mb-3 font-medium tracking-wide drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]"
+                suppressHydrationWarning
+              >
                 {t("hero.welcome")}
               </div>
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif text-white mb-3 sm:mb-5 leading-tight drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">

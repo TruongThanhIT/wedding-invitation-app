@@ -107,10 +107,7 @@ export default function HomeView() {
 
             {/* Gallery Preview */}
             <section id="gallery" className="relative scroll-mt-20">
-              <GalleryPreview
-                activeCategory={activeCategory}
-                onChangeCategory={(cat) => setActiveCategory(cat as any)}
-              />
+              <GalleryPreview />
             </section>
 
             {/* Countdown & Closing Message */}

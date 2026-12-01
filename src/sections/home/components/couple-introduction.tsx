@@ -43,6 +43,7 @@ export const CoupleIntroduction = ({
                   src={bride.photo}
                   alt={`${bride.fullName}'s photo`}
                   fill
+                  quality={90}
                   sizes="(max-width: 640px) 144px, (max-width: 1024px) 240px, 288px"
                   className="object-cover object-top transition-transform duration-500 hover:scale-105"
                   priority
@@ -102,6 +103,7 @@ export const CoupleIntroduction = ({
                   src={groom.photo}
                   alt={`${groom.fullName}'s photo`}
                   fill
+                  quality={90}
                   sizes="(max-width: 640px) 144px, (max-width: 1024px) 240px, 288px"
                   className="object-cover object-top transition-transform duration-500 hover:scale-105"
                   priority
